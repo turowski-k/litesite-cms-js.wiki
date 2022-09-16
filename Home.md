@@ -1,4 +1,4 @@
 Welcome to the litesitejs wiki!
 
 ## Configuring the CMS
-See [[dedicated page|config]] on editing config.
+See [[dedicated page|config.json]] on editing config.
