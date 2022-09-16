@@ -1,4 +1,4 @@
-# Config file
+# Editing the config file
 The `data/config.json` contains settings that allow customizing the look of Litesite. You can refer to the example config in the `/sample` folder to examine the structure. Currently, following properties are being used:
 
 * `menu`: entries for main nav menu
