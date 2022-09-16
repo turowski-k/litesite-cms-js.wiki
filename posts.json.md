@@ -1,5 +1,5 @@
 # Editing the posts index
-The `data/posts.json` file contains headers for all post entries. You can refer to the example posts index in the /sample folder to examine the structure.
+The `data/posts.json` file contains headers for all post entries. You can refer to the example posts index in the `/sample` folder to examine the structure.
 
 ## Post entry
 A post entry object contains following properties:
