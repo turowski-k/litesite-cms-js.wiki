@@ -1,4 +1,7 @@
-Welcome to the litesitejs wiki!
+# Welcome to the ListesiteJS wiki!
 
 ## Configuring the CMS
-See [[dedicated page|config.json]] on editing config.
+See dedicated pages on editing the [[config file|config.json]], [[list of posts|posts.json]] and [[list of pages|pages.json]].
+
+## Adding content
+See dedicated pages on [[adding page and blog entries|entries]].
