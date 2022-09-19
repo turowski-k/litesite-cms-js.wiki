@@ -1,3 +1,6 @@
+# A note on using viewmodel variables
+When referencing a viewmodel variable, it has to be prefixed with `this.`, as the evaluator is run within the viewmodel. Both the evaluations and the conditionals and the iterators can as complex, as needed, such as `this.queryParams.category` or `this.queryParams.category.split(',').join(', ')` or `this.queryParams.category && this.queryParams.tag`.
+
 # Using tags to create dynamic templates
 Tags are used to perform logic on views and partials. Following tags are allowed:
 
