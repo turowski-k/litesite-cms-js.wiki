@@ -7,4 +7,4 @@ See dedicated pages on editing the [[config file|config.json]], [[list of posts|
 See dedicated pages on [[adding page and blog entries|entries]].
 
 ## Advanced: themes and templating
-Read on available [[tags|Using tags to create dynamic templates]]
+Read on available [[tags|Tags-in-templating]]
