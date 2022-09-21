@@ -4,9 +4,9 @@ The `./data/pages.json` contains an index of all pages that will be available in
 ## Properties
 Pages entry is an array containing number of page entries. A page entry currently uses following properties:
 
-- `id`: string, this will be used in url linking to this specific page (ex. `www.mylitesite.com/page/my-selected-id`), ideally should contain letters, numbers and hyphens (although it won't mind other characters, probably)
-- `file`: string, filename of the file containing text for this specific page, needs to be provided with extension here, and the file itself must be located within `./pages` directory
-- `name`: string, name of the page used as a header when displaying the page
+- `id`: **string**, this will be used in url linking to this specific page (ex. `www.mylitesite.com/page/my-selected-id`), ideally should contain letters, numbers and hyphens (although it won't mind other characters, probably)
+- `file`: **string**, filename of the file containing text for this specific page, needs to be provided with extension here, and the file itself must be located within `./pages` directory
+- `name`: **string**, name of the page used as a header when displaying the page
 
 ## Structure
 
