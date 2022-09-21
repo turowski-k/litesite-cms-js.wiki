@@ -22,7 +22,7 @@ There's three files that contain data required to run Litesite. These are:
 **Notice:** Take these with grain of salt, at current stage of development some of the options might not be implemented yet.
 
 ### Adding content
-To add new content (pages, posts) to Litesite instance, first you have to create respective entries in specific directory - it's either `data/posts` for blog posts or `data/pages` for pages. This content will be parsed as Markdown (although you can embed HTML in it, in case you need more control over formatting) and the files need to have `.md` extension.
+To add new content (pages, posts) to Litesite instance, first you have to create respective entries in specific directory - it's either `data/posts` for blog posts or `data/pages` for pages. This content will be parsed as Markdown (although you can embed HTML in it, in case you need more control over formatting).
 
 Next, you need to add new entry to either posts or pages index file, as described in **Editing the config files** section.
 
