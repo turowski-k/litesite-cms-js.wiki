@@ -1,12 +1,31 @@
-# Editing the posts index
-The `data/posts.json` file contains headers for all post entries. You can refer to the example posts index in the `/sample` folder to examine the structure.
+# What is this file for?
+The `./data/posts.json` contains an index of all blog posts that will be available inside the Litesite installation. You can refer to the example posts index located in `sample/` folder of source code to examine the structure or use it as a base to create your own config.
 
-## Post entry
-A post entry object contains following properties:
+## Properties
+Posts entry is an array containing number of post entries. A post entry currently uses following properties:
 
-* `id`: this will be used when creating and resolving links to posts, so it shouldn't be changed, as it could break links in already created content or links that viewers pass around. Ideally should contain only alphanumeric characters and basic symbols, like dashes and underscores; avoid using slashes and question marks, as this will mess up routing
-* `file` (optional): filename for the post entry, the file should reside in `data/posts` directory. When not provided, it defaults to the value of `id` field with `.md` extension
-* `name`: name of the post that will be displayed on posts list and in post view
-* `date`: date of the post, used for sorting posts; uses ISO format: `YYYY-MM-DD`
-* `categories`: an array of strings with names of the categories the post belongs to
-* `tags`: an array of strings with names of the tags the post belongs to
+- `id`: **string**, this will be used in url linking to this specific post (ex. `www.mylitesite.com/blog/my-selected-id`), ideally should contain letters, numbers and hyphens (although it won't mind other characters, probably)
+- `file`: **string**, filename of the file containing text for this specific post, needs to be provided with extension here, and the file itself must be located within `./posts` directory
+- `name`: **string**, name of the page used as a header when displaying the blog post
+- `date`: **string**, date when the post was published, ideally should be in ISO format (so `YYYY-MM-DD`)
+- `categories`: **array of strings**, contains list of categories under which the post will be listed; just like with tags, there's no list of preset categories, these are calculated on the fly from the index file
+- `tags`: **array of strings**, contains list of tags under which the post will be listed
+- `blurb`: **string (optional)**, contains the blurb (a short text describing the post, displayed under the post entry on post list)
+
+## Structure
+
+```json
+{
+    "posts": [
+        {
+            "id": "",
+            "file": "",
+            "name": "",
+            "date": "",
+            "categories": [ "" ],
+            "tags": [ "" ],
+            "blurb": ""
+        }
+    ]
+}
+```
