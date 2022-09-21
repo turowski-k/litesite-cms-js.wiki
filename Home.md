@@ -9,11 +9,11 @@ With one simple restriction - it should be possible to host in on a static webho
 
 So... did it work? Yeah, definitely! Litesite CMS's first prerelease is... working. It is buggy, the code is mangled, but it does work. Without further ado, let's dive into the specifics of configuring and running Litesite CMS.
 
+## Notice!
+Given this is early stage of Litesite CMS development, take all the information inside this wiki with grain of salt, as **not all functionalities might be implemented yet**. What this wiki represents is the current vision of what Litesite CMS will offer in its final form (still, it might change over time).
+
 ## Installation and setup
 The installation process is very straightforward. Download the code (either a release or straight from the repo), unzip it and upload the contents of `src` folder to the root of your webhost ftp (or whatever dir you want to serve as app's root). Next, create the configuration and entry files and upload them into the the `./data` directory. You can use the files inside `sample/data` to see the structure of the config files and/or read below the specifics.
-
-### Notice!
-Given this is early stage of Litesite CMS development, take all the information below with grain of salt, as **not all functionalities might be implemented yet**.
 
 ### Editing the config files
 There's three files that contain data required to run Litesite. These are:
