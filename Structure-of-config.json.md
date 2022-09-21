@@ -1,6 +1,7 @@
 # What is this file for?
 The `./data/config.json` contains entries for settings that affect the look and feel of Litesite, including things such as theme, main navigation menu structure, contents of the footer or what the home page will redirect the user to. You can refer to the example config located in `sample/` folder of source code to examine the structure or use it as a base to create your own config.
 
+## Properties
 Currently, following properties are being used:
 
 - `settings`: contains basic settings for the website
@@ -32,3 +33,32 @@ Currently, each of these objects can have following properties:
 - `id`, if provided, it states to which entry of set type the link will direct to
 - `category`, an array of strings that contains a list of categories the blog entries will be filtered by (`id` must not be set in this case)
 - `tag`, an array of strings that works just like `category` property, just filters by provided tags
+
+## Structure
+```json
+{
+    "settings": {
+        "theme": "",
+        "title": "",
+        "footer": {
+            "year": 0,
+            "notice": "",
+            "hidePoweredBy": false,
+            "hideToTheTop": false
+        }
+    },
+    "home": {
+        "type": "",
+        "id": ""
+    },
+    "menu": [
+        {
+            "name": "",
+            "type": "",
+            "id": "",
+            "category": [ "" ],
+            "tag": [ "" ]
+        }
+    ]
+}
+```
