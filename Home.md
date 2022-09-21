@@ -12,14 +12,15 @@ So... did it work? Yeah, definitely! Litesite CMS's first prerelease is... worki
 ## Installation and setup
 The installation process is very straightforward. Download the code (either a release or straight from the repo), unzip it and upload the contents of `src` folder to the root of your webhost ftp (or whatever dir you want to serve as app's root). Next, create the configuration and entry files and upload them into the the `./data` directory. You can use the files inside `sample/data` to see the structure of the config files and/or read below the specifics.
 
+### Notice!
+Given this is early stage of Litesite CMS development, take all the information below with grain of salt, as **not all functionalities might be implemented yet**.
+
 ### Editing the config files
 There's three files that contain data required to run Litesite. These are:
 
 - [[config.json|Structure of config.json]] which contains actual configuration data
 - [[posts.json|Structure of posts.json]], an index file containing headers for all posts
 - [[pages.json|Structure of pages.json]], an index file with headers for all pages
-
-**Notice:** Take these with grain of salt, at current stage of development some of the options might not be implemented yet.
 
 ### Adding content
 To add new content (pages, posts) to Litesite instance, first you have to create respective entries in specific directory - it's either `data/posts` for blog posts or `data/pages` for pages. This content will be parsed as Markdown (although you can embed HTML in it, in case you need more control over formatting).
