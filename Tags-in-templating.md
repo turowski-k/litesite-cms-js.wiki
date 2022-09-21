@@ -5,7 +5,7 @@ When referencing a viewmodel variable, it has to be prefixed with `this.`, as th
 Tags are used to perform logic on views and partials. Following tags are allowed:
 
 ## Variable evaluator
-A tag `{{variable}}` evaluates variable within the viewmodel (ex. `hashParams.id`).
+A tag `{{variable}}` evaluates variable within the viewmodel (ex. `hashParams.id`). It can also execute regular JS. Currently, using the variable evaluator is the simplest way to gather information on what data is available in each view. Simply write the viewmodel to console with `{{console.log(this)}}` and check dev tools' console tab for the viewmodel object. Wonky, I know.
 
 ## Partial
 A tag `{{-partialname}}` renders a partial view, replacing the tag (ex. `partial.header` plugs in file `{themeFolder}/partials/partial.header.html`)
