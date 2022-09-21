@@ -1,20 +1,34 @@
-# Editing the config file
-The `data/config.json` contains settings that allow customizing the look of Litesite. You can refer to the example config in the `/sample` folder to examine the structure. Currently, following properties are being used:
+# What is this file for?
+The `./data/config.json` contains entries for settings that affect the look and feel of Litesite, including things such as theme, main navigation menu structure, contents of the footer or what the home page will redirect the user to. You can refer to the example config located in `sample/` folder of source code to examine the structure or use it as a base to create your own config.
 
-* `menu`: entries for main nav menu
+Currently, following properties are being used:
 
-## Menu array
-Menu contains an array of objects, each defining a separate entry in the main nav menu of the website. Following properties are required for each object:
+- `settings`: contains basic settings for the website
+- `menu`: defines links visible in the main navigation menu
+- `home`: defines default page to display when entering root path or invalid path
 
-* `name`: displayed name in the menu
-* `type`: type of the link, can be `page` (linking to a page), `blog` (linking to a blog post) or `special` (special pages)
-* `id`: the id of the linked page or blog post, for type "special", see below
+## Settings
+Within menu you can find several entries dedicated to configuring look and feel of your Litesite installation.
 
-### Special type
-When using `special` as the `type` of a menu entry, the `id` is used to define what special page the menu entry links to.
+These currently are:
 
-Type `posts` displays a list of post entries. This type allows using some extra properties:
+- `theme`: string, name of theme to be used, themes are located inside `./litesitejs/themes` directory; all that is needed is uploading a theme folder with its contents to this directory to make that theme available for use
+- `title`: string, title of the website, used both as the title of the window and the title displayed on the website
+- `footer`: object, contains detailed settings on how footer should behave
+- `footer.year`: number, year in which website was established (used for calculating what year to display next to &copy; notice)
+- `footer.notice`: string, text to be displayed by the copyright notice, HTML should be ok
+- `footer.hidePoweredBy`: bool, enable to hide the "powered by Litesite" entry
+- `footer.hideToTheTop`: bool, enable to hide the button that scrolls the view to the top
 
-* `limit`: the amount of posts displayed on the list; when not used, defaults to 20
-* `categories`: an array of strings - names of categories that the posts will be filtered against (an OR comparison)
-* `tags`: an array of strings - names of tags that posts will be filtered against (an OR comparison)
+## Menu
+An array that contains objects, each describing a separate entry in the main navigation menu.
+
+Currently, each of these objects can have following properties:
+
+- `name`: string, name to be displayed in the menu
+- `type`: string, a type of link, these can be:
+- - `"blog"`, the link will direct the user to either a specific blog post (if `id` is provided) or the list of all blog entries
+- - `"pages"`, the link will direct the user to a page (`id` parameter is required in this case, there's no pages list view)
+- `id`, if provided, it states to which entry of set type the link will direct to
+- `category`, an array of strings that contains a list of categories the blog entries will be filtered by (`id` must not be set in this case)
+- `tag`, an array of strings that works just like `category` property, just filters by provided tags
