@@ -3,7 +3,7 @@
 A lightweight CMS (or rather: blogging) engine coded in pure JavaScript. Runs entirely client-side, requires no installation process, backend setup or database. Can be hosted on any server that allows hosting static web pages and serves dynamic content itself. Contains no external code - no packages, no embedded scripts, no code copied off Stack Exchange.
 
 ### Why?
-To test myself. Pardon the first person, but it's a personal project I created after finishing Colt Steele's [The Web Developer Bootcamp](https://www.udemy.com/course/the-web-developer-bootcamp) on Udemy, which you might want to check out if you're interested in frontend, basics of backend and raising chickens. I wanted to see how hard it'd be to just dive in and create a working webapp from scratch. Not just a static website, mind you, but one able to dynamically serve data.
+To test myself. Pardon the first person, but it's a personal project I created after finishing Colt Steele's [The Web Developer Bootcamp 🔗](https://www.udemy.com/course/the-web-developer-bootcamp) on Udemy, which you might want to check out if you're interested in frontend, basics of backend and raising chickens. I wanted to see how hard it'd be to just dive in and create a working webapp from scratch. Not just a static website, mind you, but one able to dynamically serve data.
 
 With one simple restriction - it should be possible to host in on a static webhost.
 
