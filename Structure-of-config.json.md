@@ -15,10 +15,10 @@ These currently are:
 - `theme`: string, name of theme to be used, themes are located inside `./litesitejs/themes` directory; all that is needed is uploading a theme folder with its contents to this directory to make that theme available for use
 - `title`: string, title of the website, used both as the title of the window and the title displayed on the website
 - `footer`: object, contains detailed settings on how footer should behave
-- `footer.year`: number, year in which website was established (used for calculating what year to display next to &copy; notice)
-- `footer.notice`: string, text to be displayed by the copyright notice, HTML should be ok
-- `footer.hidePoweredBy`: bool, enable to hide the "powered by Litesite" entry
-- `footer.hideToTheTop`: bool, enable to hide the button that scrolls the view to the top
+- - `footer.year`: number, year in which website was established (used for calculating what year to display next to &copy; notice)
+- - `footer.notice`: string, text to be displayed by the copyright notice, HTML should be ok
+- - `footer.hidePoweredBy`: bool, enable to hide the "powered by Litesite" entry
+- - `footer.hideToTheTop`: bool, enable to hide the button that scrolls the view to the top
 
 ## Menu
 An array that contains objects, each describing a separate entry in the main navigation menu.
