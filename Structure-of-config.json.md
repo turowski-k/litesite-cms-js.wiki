@@ -30,9 +30,9 @@ Currently, each of these objects can have following properties:
 - `type`: string, a type of link, these can be:
 - - `"blog"`, the link will direct the user to either a specific blog post (if `id` is provided) or the list of all blog entries
 - - `"pages"`, the link will direct the user to a page (`id` parameter is required in this case, there's no pages list view)
-- `id`, if provided, it states to which entry of set type the link will direct to
-- `category`, an array of strings that contains a list of categories the blog entries will be filtered by (`id` must not be set in this case)
-- `tag`, an array of strings that works just like `category` property, just filters by provided tags
+- `id`, string, if provided, it states to which entry of set type the link will direct to
+- `category`, array of strings, contains a list of categories the blog entries will be filtered by (`id` must not be set in this case)
+- `tag`, array of strings, works just like `category` property, just filters by provided tags
 
 ## Structure
 ```json
