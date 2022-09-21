@@ -1,0 +1,1 @@
+Read more about tags in separate article about [[tags in templating|Tags in templating]].
