@@ -1,9 +1,23 @@
-# Editing the pages index
-The `data/pages.json` file contains headers for all pages. You can refer to the example pages index in the `/sample` folder to examine the structure.
+# What is this file for?
+The `./data/pages.json` contains an index of all pages that will be available inside the Litesite installation. You can refer to the example pages index located in `sample/` folder of source code to examine the structure or use it as a base to create your own config.
 
-## Post entry
-A post entry object contains following properties:
+## Properties
+Pages entry is an array containing number of page entries. A page entry currently uses following properties:
 
-* `id`: this will be used when creating and resolving links to pages, so it shouldn't be changed, as it could break links in already created content or links that viewers pass around. Ideally should contain only alphanumeric characters and basic symbols, like dashes and underscores; avoid using slashes and question marks, as this will mess up routing
-* `file` (optional): filename for the page entry, the file should reside in `data/pages` directory. When not provided, it defaults to the value of `id` field with `.md` extension
-* `name`: name of the post that will be displayed in page view
+- `id`: string, this will be used in url linking to this specific page (ex. `www.mylitesite.com/page/my-selected-id`), ideally should contain letters, numbers and hyphens (although it won't mind other characters, probably)
+- `file`: string, filename of the file containing text for this specific page, needs to be provided with extension here, and the file itself must be located within `./pages` directory
+- `name`: string, name of the page used as a header when displaying the page
+
+## Structure
+
+```json
+{
+    "pages": [
+        {
+            "id": "",
+            "file": "",
+            "name": ""
+        }
+    ]
+}
+```
