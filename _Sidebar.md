@@ -1,3 +1,8 @@
-* [Home](https://github.com/turowski-k/litesite-cms-js/wiki)
-* Configuring the [[config|Structure of config.json]], the [[pages index|Structure of pages.json]] and the [[posts index|Structure of posts.json]]
-* [[Themes and templating]] and [[tags in templating]]
+- [Home](https://github.com/turowski-k/litesite-cms-js/wiki)
+- Configuring the files:
+- - [[Config file|Structure of config.json]]
+- - [[Pages index|Structure of pages.json]]
+- - [[Posts index|Structure of posts.json]]
+- Customizing the look:
+- - [[Themes and templating]]
+- - [[Tags in templating]]
