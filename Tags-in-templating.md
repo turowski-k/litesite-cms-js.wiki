@@ -1,30 +1,44 @@
-# A note on using viewmodel variables
-When referencing a viewmodel variable, it has to be prefixed with `this.`, as the evaluator is run within the viewmodel. Both the evaluations and the conditionals and the iterators can as complex, as needed, such as `this.queryParams.category` or `this.queryParams.category.split(',').join(', ')` or `this.queryParams.category && this.queryParams.tag`.
+# A note on using the viewmodel
+Each time Litesite CMS renders a view, it passes to the templating module a viewmodel containing data such as variables from the router or query, Litesite config, index of entries or header and content of viewed entry. The current simplest way to examine what is being passed to a specific view is to create an empty view and use an evaluator to log the viewmodel to console. It's done like this: {{console.log(this)}}.
+
+Wonky, I know.
+
+When referencing viewmodel variables, prefix them with `this.` keyword, as the evaluator runs from within the viewmodel. All tags can be as specific or comples, as needed, as their value is evaluated with `eval()` function. The only thing that needs to contain pure string is the partial name part of tags (for partials, partials over iterator or boilerplate).
 
 # Using tags to create dynamic templates
 Tags are used to perform logic on views and partials. Following tags are allowed:
 
-## Variable evaluator
-A tag `{{variable}}` evaluates variable within the viewmodel (ex. `hashParams.id`). It can also execute regular JS. Currently, using the variable evaluator is the simplest way to gather information on what data is available in each view. Simply write the viewmodel to console with `{{console.log(this)}}` and check dev tools' console tab for the viewmodel object. Wonky, I know.
+## Evaluator
+Evaluator tags are simple double curly brace: `{{this.myValue}}`.
+
+An evaluator tag is either a property within the provided viewmodel or a piece of JS code. Evaluation is performed from within the root of viewmodel and as such, refering to viewmodel properties must be prefixed with `this` keyword.
 
 ## Partial
-A tag `{{-partialname}}` renders a partial view, replacing the tag (ex. `partial.header` plugs in file `{themeFolder}/partials/partial.header.html`)
+Partial tags are double curly brace with hyphen: `{{-partial.view}}`.
+
+A partial tag indicates a place in the view where layout module will plug the parsed contents of a partial view located inside `{themedir}/partials` directory. Partial views need to have `.html` extension and they can contain more tags. Partials have access to same viewmodel as the view.
 
 ### Partial over iterator
-A sub-type of partial, `{{-partialname|iterator}}` renders a partial view iterated over the iterator (ex. `partial.posts|header.posts`).
+A type of partial, double curly brace with hyphen, followed by partial name, pipe and iterator: `{{-partialname|iterator}}`.
 
-Note that within the iterator, the viewmodel is as follows: `{ iterator, parent }`, where `iterator` is current iteration of the provided array and `parent` is the parent object (view model). So, for example, `{{partial.posts|header.posts}}` iterates over posts array, where the `iterator` will be `header.posts[firstIterator]` and `parent` will be entire view model.
+A partial over iterator tag plugs a parsed partial view just like regular partial. The only difference is that layout renderer will iterate over `iterator` and render the partial for each iteration.
 
-If within that iterator, another iteration is called, ex. `{{partial.tags|iterator.tags}}`, the `iterator` will be `header.posts[firstIterator].tags[secondIterator]` and parent will be `header.posts[firstIterator]`, and it will contain both itself as `iterator` and the view model as `parent`.
+Not that within the iterated partial, the viewmodel is as follows: `{ iterator, parent }` where `iterator` is the current variable within the iterated set and `parent` is the parent object (viewmodel available to partial from which partial over iterator was called). For example, `{{partial.posts|this.header.posts}}` iterates over posts array. The `iterator` will be `header.posts[i]` and `parent` will be original viewmodel.
 
-Complicated.
+However, if a partial over iterator is called from within another partial over iterator, ex. `{{partial.tags|this.iterator.tags}}`, inside the `partial.tags` partial, the `iterator` will be `header.posts[i].tags[j]` and `parent` will be `header.posts[i]`. Additionally, `parent` will contain both itself as `iterator` property and the complete viewmodel as `parent` property.
+
+Complicated. I'm really sorry about that.
 
 ## Conditional
-Allows for showing or removing parts of the layout based on some condition, the opening bracket is `{{?evaluator}}` and the closing bracket is `{{?}}`. This can be a global evaluation (ex. `true` or `1 >= 0`) but I'm not sure why someone would do that. Maybe for current date processing?
+Conditional tag is double curly brace and question mark: `{{?evaluator}}` for opening and `{{?}}` for closing the conditional.
 
-Another option is using the viewmodel to conditionally show or hide something (ex. `{{?posts.length > 0}}` to show content within only in case of posts in the header). Sample use would be something like that: `{{?posts.length > 0}}{{-partial.post-view|posts}}{{?}}`.
+Anything between these tags will be processed and rendered only if the provided evaluator will evaluate to `true`. This can be done either on viewmodel (ex. `{{?this.tags !== undefined}}`) or can be a global evaluation (ex. `{{?1>=0}}`) although I'm not sure why anyone would do that.
 
 ## Boilerplate
-Allows for plugging in a boilerplate partial (for rendering a view inside of a boilerplate as opposed to rendering partials within the view). To include a boilerplate, use `{{=boilerplateName}}`, boilerplates are located where other partials are. To plug the view inside of the boilerplate, use `{{==}}` tag where content goes. Boilerplate allows using all the other tags (and probably boilerplate tag should work as well).
+Boilerplate tag is a double curly brace and equal sign: `{{=boilerplateName}}` for defining the boilerplate partial and `{{==}}` inside boilerplate partial for indicating where original view contents should go.
 
-Boilerplate tag might start acting up when there's more than one tag of either type.
+Boilerplating allows to reverse the flow of embedding - instead of plugging parsed partials into view or parent partials, boilerplate will have the contents of parsed view (along with its partials) plugged into itself. Boilerplate partial is located inside `{themedir}/partials` directory. Boileerplate has to have `.html` extension and it can contain more tags. Boilerplate has access to same viewmodel as the view.
+
+To include a boilerplate, use `{{=boilerplateName}}` as the first line of all views that need to use that boilerplate. Different views can utilize different boilerplates. To define where the view should be plugged inside the boilerplate, use `{{==}}` tag.
+
+Boilerplating logic might start acting up when there's more than one tag of either type inside entire structure of view, boilerplate and partials used.
